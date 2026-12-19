@@ -41,12 +41,6 @@ The originals are written for every M5Stack display, so each sketch was trimmed 
 
 The drawing code is otherwise untouched. The `width() < height()` rotation checks stay, because the Nesso's native orientation is portrait. `TextLogScroll` still contains both of the original's variants, with and without a canvas, switched by the `//*` comment trick.
 
-## Not ported
-
-- `TFT_graphicstest_PDQ`: the same test already exists as `../PDQgraphicstest` and `../GFX4A/PDQgraphicstest`, so the three libraries can be timed against each other.
-- `DisplayRotationButton`: needs M5Unified and an M5 button object the Nesso doesn't have.
-- `VlwFont`, `LvglFont`: need font files on flash or the LVGL library; not attempted.
-
 ## Status
 
 All 10 sketches were flashed and checked on the board, including touch (`TouchTest`). M5GFX auto-detects the Nesso N1 without `Arduino_Nesso_N1.h`.

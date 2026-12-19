@@ -33,5 +33,5 @@ The file must be called `build_opt.h` (the ESP32 core reads that name; a `build.
 
 ## Notes
 
-- Touch coordinates are passed to LVGL as the controller reports them, the same way `DisplayTouchCoordinates` uses them with rotation 1. Checked on the board: touch lands where you press in both sketches, so no swap or flip is needed.
+- Touch coordinates are passed to LVGL as the controller reports them, the same way `NessoDisplay/DisplayTouchCoordinates` uses them with rotation 1. Checked on the board: touch lands where you press in both sketches, so no swap or flip is needed.
 - Draw buffer: 1/10 of the screen in `lvgl_hello_world`, 40 lines in `LVGL_Arduino_v9`; both use partial render mode.

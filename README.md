@@ -29,7 +29,7 @@ The same 240x135 ST7789 screen, driven five ways:
 
 | Folder | Library | Notes |
 |---|---|---|
-| top-level `Display*`, `PDQgraphicstest` | NessoDisplay (LovyanGFX) | The library's native display class |
+| [`NessoDisplay/`](NessoDisplay/) | NessoDisplay (LovyanGFX) | The library's native display class: basics, the benchmark, and six TFT_eSPI demos ported over. See its README |
 | [`GFX4A/`](GFX4A/) | Arduino_GFX (`GFX Library for Arduino` 1.7.0) | 10 ports from a Waveshare AMOLED repo, plus LVGL and an image viewer. See [`GFX4A/README.md`](GFX4A/README.md) |
 | [`Adafruit_ST7789/`](Adafruit_ST7789/) | Adafruit ST7735 and ST7789 + Adafruit GFX | Graphics test, CPU temperature monitor, Philips pattern. See its README |
 | [`LVGL/`](LVGL/) | LVGL 9.6.1 | Hello world with touch. See its README for the `lv_conf.h` setup |
@@ -50,7 +50,6 @@ The Modulino Thermo does not work with the stock Arduino example on the Nesso be
 | Folder | What it does | Extra library |
 |---|---|---|
 | [`NESSON1_factory_sketch/`](NESSON1_factory_sketch/) | The factory sketch (CC0): animated logo and drag-to-reveal | |
-| `DisplayShapes`, `DisplayText`, `DisplayTouchCoordinates` | Drawing, text and touch with NessoDisplay | |
 | `UserButtons` | Prints KEY1 and KEY2 state | |
 | `HwInfo` | Chip and system info on Serial and screen, LED blink | |
 | `I2C_Scan` | I2C bus scanner | |

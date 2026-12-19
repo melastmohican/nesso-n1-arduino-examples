@@ -21,7 +21,7 @@ instead of `NessoDisplay` (LovyanGFX). Board: `esp32:esp32:arduino_nesso_n1` (co
 | `Zermatt` | Photo on screen, from `Zermatt_240x135.c` (see [Image conversion](#image-conversion)) |
 | `Zermatt-Snow` | Same photo with falling snow over it, about 24 FPS. Fall speed is `FALL_STEP_MS` (set to 90) |
 
-The NessoDisplay version of the benchmark is `../PDQgraphicstest`. It runs the same tests in the
+The NessoDisplay version of the benchmark is `../NessoDisplay/PDQgraphicstest`. It runs the same tests in the
 same order with the same output.
 
 ## Image conversion
