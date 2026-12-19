@@ -25,7 +25,7 @@ Four small games and animations. Tilt controls use the IMU. See [`Games/README.m
 
 ### Display libraries compared
 
-The same 240x135 ST7789 screen, driven four ways:
+The same 240x135 ST7789 screen, driven five ways:
 
 | Folder | Library | Notes |
 |---|---|---|
@@ -33,6 +33,7 @@ The same 240x135 ST7789 screen, driven four ways:
 | [`GFX4A/`](GFX4A/) | Arduino_GFX (`GFX Library for Arduino` 1.7.0) | 10 ports from a Waveshare AMOLED repo, plus LVGL and an image viewer. See [`GFX4A/README.md`](GFX4A/README.md) |
 | [`Adafruit_ST7789/`](Adafruit_ST7789/) | Adafruit ST7735 and ST7789 + Adafruit GFX | Graphics test, CPU temperature monitor, Philips pattern. See its README |
 | [`LVGL/`](LVGL/) | LVGL 9.6.1 | Hello world with touch. See its README for the `lv_conf.h` setup |
+| [`M5GFX/`](M5GFX/) | M5GFX 0.3.1 with its own board auto-detect | 10 of M5Stack's `examples/Basic`, trimmed to Nesso-only. Same LovyanGFX engine as NessoDisplay, different setup. See its README |
 
 TFT_eSPI was tried and does not support the ESP32-C6.
 
