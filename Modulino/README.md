@@ -46,5 +46,5 @@ It needs private-member access, so it is a workaround, not a clean fix. Subclass
 
 ## Notes
 
-- A bus scan is printed on Serial at start. 0x49 and 0x55 also answer on the Nesso's Qwiic bus with or without a Thermo attached; what they are was not identified.
+- A bus scan is printed on Serial at start. Besides the Thermo it lists the board's own devices: 0x38 touch, 0x43 and 0x44 expanders, 0x49 battery charger (AW32001), 0x55 fuel gauge (BQ27220) and 0x68 IMU.
 - For a plain SHT3x on the Grove port see `../SHT3x`.

@@ -4,7 +4,7 @@
 # Wi-Fi and cloud credentials: copy arduino_secrets.h.example to arduino_secrets.h and fill it in
 arduino_secrets.h
 
-# Arduino's own pinout PDF, not ours to redistribute
+# Arduino's pinout PDF is linked from the README instead of being copied here
 TPX00227-full-pinout.pdf
 
 # Build output

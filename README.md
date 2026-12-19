@@ -68,7 +68,45 @@ The Modulino Thermo does not work with the stock Arduino example on the Nesso be
 - The **Grove** connector is GPIO5 (white) and GPIO4 (yellow) at 5 V, powered through `GROVE_POWER_EN`. It is not an I2C bus by default.
 - The ESP32-C6 has **one** I2C controller, so `Wire1` is not a second bus.
 - LCD: DC 16, CS 17, SCK 20, MOSI 21. Buzzer: GPIO 11.
-- The full pinout is in Arduino's Nesso N1 pinout PDF (TPX00227), which isn't included here.
+
+## Pinout
+
+Official Arduino pinout (PDF, CC BY-SA 4.0): https://docs.arduino.cc/resources/pinouts/TPX00227-full-pinout.pdf
+Datasheet: https://docs.arduino.cc/resources/datasheets/TPX00227-datasheet.pdf
+Product page: https://docs.arduino.cc/hardware/nesso-n1/
+
+The tables below are copied from that PDF and the board package's `pins_arduino.h`, for quick reference in code.
+
+**ESP32-C6 GPIOs**
+
+| Function | Pin | Name in code |
+|---|---|---|
+| I2C SDA / SCL (Qwiic, touch, IMU, expanders, charger, fuel gauge) | GPIO10 / GPIO8 | `SDA`, `SCL` |
+| SPI MOSI / MISO / SCK (LCD and LoRa share it) | GPIO21 / GPIO22 / GPIO20 | `MOSI`, `MISO`, `SCK` |
+| LCD chip select / data-command | GPIO17 / GPIO16 | `LCD_CS`, `LCD_RS` |
+| LoRa chip select / busy / IRQ | GPIO23 / GPIO19 / GPIO15 | `LORA_CS`, `LORA_BUSY`, `LORA_IRQ` |
+| IMU and touch interrupt | GPIO3 | `SYS_IRQ` |
+| Buzzer | GPIO11 | `BEEP_PIN` |
+| IR emitter | GPIO9 | `IR_TX_PIN` |
+| Grove | GPIO5 (white), GPIO4 (yellow) | `GROVE_IO_0`, `GROVE_IO_1` |
+| Expansion port | GPIO7, GPIO2, GPIO6 | `D1`, `D2`, `D3` |
+| USB | GPIO12 (D-), GPIO13 (D+) | |
+
+**I/O expanders** (PI4IOE5V6408, on the I2C bus; use `pinMode`, `digitalWrite` and `digitalRead` with the names below once `Arduino_Nesso_N1.h` is included)
+
+| Expander (address) | Pin | Name in code |
+|---|---|---|
+| E0 (0x43) | P0 / P1 | `KEY1` / `KEY2` |
+| E0 (0x43) | P5 / P6 / P7 | `LORA_LNA_ENABLE` / `LORA_ANTENNA_SWITCH` / `LORA_ENABLE` (LoRa reset) |
+| E1 (0x44) | P0 | `POWEROFF` |
+| E1 (0x44) | P1 / P6 | `LCD_RESET` / `LCD_BACKLIGHT` |
+| E1 (0x44) | P2 | `GROVE_POWER_EN` |
+| E1 (0x44) | P5 | `VIN_DETECT` |
+| E1 (0x44) | P7 | `LED_BUILTIN` (green) |
+
+**8-pin expansion port** (compatible with the M5StickC HAT series): 1 GND, 2 +5V, 3 D1 (GPIO7), 4 D2 (GPIO2), 5 D3 (GPIO6), 6 battery (unregulated 3 to 4.2 V, output only, do not back-feed), 7 +3V3, 8 +5V.
+
+**I2C addresses on the Qwiic bus:** 0x38 touch (FT6336), 0x43 and 0x44 expanders, 0x49 battery charger (AW32001), 0x55 fuel gauge (BQ27220), 0x68 IMU (BMI270). Anything you add on Qwiic must avoid these.
 
 ## Provenance and testing
 
