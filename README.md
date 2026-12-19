@@ -58,7 +58,8 @@ The Modulino Thermo does not work with the stock Arduino example on the Nesso be
 | `InfraredTransmitter` | IR transmit | `IRremote` 4.x from Library Manager (not compile-checked here: the copy on the author's machine is an old pre-4.x checkout that fails on `avr/interrupt.h`) |
 | `wifiConnect` | Wi-Fi connection (needs `arduino_secrets.h`) | |
 | `BLEBeacon`, `BLEActiveScanner`, `BLEBlinky`, `BLEServer` | BLE advertising, scanning, Nordic LED-button service, GATT server | |
-| `LoRa/` | SX1262 transmitter, receiver, blocking sniffer, ping-pong, and sensor transmitter / receiver (915 MHz; change the frequency for your region) | `RadioLib` |
+| `LoRa/` | SX1262 transmitter, receiver, blocking receiver, ping-pong, sensor transmitter / receiver, and a LoRaWAN join sniffer (US915 sub-band 2) (915 MHz; change the frequency for your region) | `RadioLib` |
+| [`LoRaWAN/`](LoRaWAN/) | The Things Network (LoRaWAN, US915) telemetry and LED downlink, like `CloudLed` over LoRa (needs a gateway in range and `arduino_secrets.h`; join not verified) | `RadioLib` |
 | `MatterLightBulb`, `ZigbeeLightBulb` | Matter and Zigbee light (Zigbee only compiles with Tools → Zigbee mode: Zigbee end device) | |
 | `ArduinoIoTCloud/CloudLed` | Arduino Cloud light bulb on screen (needs `arduino_secrets.h`) | `ArduinoIoTCloud` |
 
@@ -70,6 +71,8 @@ The Modulino Thermo does not work with the stock Arduino example on the Nesso be
 - LCD: DC 16, CS 17, SCK 20, MOSI 21. Buzzer: GPIO 11.
 
 ## Pinout
+
+[![Nesso N1 pinout](https://docs.arduino.cc/static/7578ffbe81aad6d61ad01e1850ef03d3/cd13d/simple-pinout.png)](https://docs.arduino.cc/resources/pinouts/TPX00227-full-pinout.pdf)
 
 Official Arduino pinout (PDF, CC BY-SA 4.0): https://docs.arduino.cc/resources/pinouts/TPX00227-full-pinout.pdf
 Datasheet: https://docs.arduino.cc/resources/datasheets/TPX00227-datasheet.pdf
