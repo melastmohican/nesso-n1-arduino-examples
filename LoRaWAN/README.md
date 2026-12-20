@@ -14,10 +14,24 @@ The device sends 5 bytes on port 1: battery percent, battery millivolts (2 bytes
 |---|---|
 | Sketch compiles for the Nesso N1 | Yes |
 | Nesso radio sends and receives at 915 MHz | Yes: ping-pong with a Heltec WiFi LoRa 32 V3, both directions, SNR about 12 dB |
+| Join to a private ChirpStack server through a single-channel gateway (OTAA) | **Yes.** Join, uplink and the ADR MAC downlink seen in ChirpStack's frame log. See [Bench test with ChirpStack](#bench-test-with-chirpstack) |
 | Join to TTN (OTAA) | **Not verified.** Join fails with error -1116 (no Join Accept) from the author's location. A second board with a different radio and RadioLib sketch failed the same way, and the TTN console showed no join requests for either, so no gateway there heard them |
-| Uplink and downlink, saved session across reset | Not verified, because the join never completed |
+| Uplink to ChirpStack | Yes: 5-byte payload on port 1, 903.9 MHz SF10, RSSI about -20 dBm on the bench |
+| Application downlink (LED), saved session across reset, TTN uplink | Not verified |
 
 TTN has no gateway near every address. You need either public coverage where you are or a gateway of your own. A real gateway has an 8-channel chip (SX1302 or SX1303) and a packet forwarder. A single-channel board cannot replace it, because the sketch hops across 8 channels.
+
+## Bench test with ChirpStack
+
+The sketch also works against a private ChirpStack v4 server. Gateway used: a Heltec WiFi LoRa 32 V3 running `HeltecWiFiLoRa32/SingleChannelGateway`, which hears only US915 channel 8 (903.9 MHz, SF10, 125 kHz) and relays to ChirpStack's Gateway Bridge on UDP 1700. This is for bench use only. A real device in the field needs an 8-channel gateway.
+
+What a single-channel gateway changes:
+
+- **Joins are hit and miss.** Each join request hops to a random channel and the gateway hears 1 in 9. `JOIN_RETRY_MS` is 15 s in the sketch so a join lands within a few minutes. With a real gateway set it back to 60 s.
+- **Uplinks are hit and miss too**, for the same reason. Press **KEY1** repeatedly to send more. ChirpStack's "last seen" only updates on an uplink, not on a join.
+- **Keep the device at DR0 (SF10/125 kHz).** In the ChirpStack device profile, the ADR algorithm "Fixed data rate, full power, sent twice (trackers)" does not turn ADR off: it sends a LinkADRReq after each join using the profile's **Supported data-rates**. If that list is empty, it picks DR1 (SF9) and the gateway no longer hears the device. Set Supported data-rates to **DR0 only**.
+- **Flush the DevNonces after erasing the session.** KEY1 + KEY2 resets the nonce counter to 0. ChirpStack silently ignores a DevNonce it has seen, so every join fails with -1116 until you flush the device's OTAA nonces in the ChirpStack UI.
+- Device profile settings used: region US915, region configuration channels 8-15 + 65, LoRaWAN 1.0.4, regional parameters revision A, join keys from `arduino_secrets.h` (JoinEUI zeros, same key for AppKey and NwkKey).
 
 ## Register a device on TTN
 

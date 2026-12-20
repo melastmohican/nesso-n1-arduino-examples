@@ -24,7 +24,7 @@
 const LoRaWANBand_t *REGION = &US915;
 const uint8_t SUB_BAND = 2;                          // TTN US915 uses sub-band 2 (channels 8 to 15)
 const uint32_t UPLINK_INTERVAL_MS = 5UL * 60UL * 1000UL;
-const uint32_t JOIN_RETRY_MS = 60UL * 1000UL;
+const uint32_t JOIN_RETRY_MS = 15UL * 1000UL;
 
 // ---- Radio and node ---------------------------------------------------------------------------------------
 SX1262 radio = new Module(LORA_CS, LORA_IRQ, RADIOLIB_NC, LORA_BUSY);

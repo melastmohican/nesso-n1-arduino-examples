@@ -59,7 +59,7 @@ The Modulino Thermo does not work with the stock Arduino example on the Nesso be
 | `wifiConnect` | Wi-Fi connection (needs `arduino_secrets.h`) | |
 | `BLEBeacon`, `BLEActiveScanner`, `BLEBlinky`, `BLEServer` | BLE advertising, scanning, Nordic LED-button service, GATT server | |
 | `LoRa/` | SX1262 transmitter, receiver, blocking receiver, ping-pong, sensor transmitter / receiver, and a LoRaWAN join sniffer (US915 sub-band 2) (915 MHz; change the frequency for your region) | `RadioLib` |
-| [`LoRaWAN/`](LoRaWAN/) | The Things Network (LoRaWAN, US915) telemetry and LED downlink, like `CloudLed` over LoRa (needs a gateway in range and `arduino_secrets.h`; join not verified) | `RadioLib` |
+| [`LoRaWAN/`](LoRaWAN/) | The Things Network (LoRaWAN, US915) telemetry and LED downlink, like `CloudLed` over LoRa (needs a gateway in range and `arduino_secrets.h`; join verified against a ChirpStack bench setup, not yet on TTN) | `RadioLib` |
 | `MatterLightBulb`, `ZigbeeLightBulb` | Matter and Zigbee light (Zigbee only compiles with Tools → Zigbee mode: Zigbee end device) | |
 | `ArduinoIoTCloud/CloudLed` | Arduino Cloud light bulb on screen (needs `arduino_secrets.h`) | `ArduinoIoTCloud` |
 
